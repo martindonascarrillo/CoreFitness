@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.corefitness.HelloController"
+      spacing="14">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Membresías de CoreFitness"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10">
+        <TextField fx:id="campoBusqueda"
+                   promptText="Buscar por código, plan o socio"
+                   HBox.hgrow="ALWAYS"/>
+        <Button text="Actualizar lista" onAction="#cargarMembresias"/>
+    </HBox>
+
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
+            <TableColumn fx:id="colPlan" text="Plan" prefWidth="155"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="75"/>
+            <TableColumn fx:id="colSocio" text="Socio" prefWidth="180"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="105"/>
+            <TableColumn fx:id="colTotal" text="Total" prefWidth="100"/>
+        </columns>
+    </TableView>
+    <HBox spacing="10">
+        <Button text="Registrar socio" onAction="#registrarSocio"/>
+        <Button text="Nueva membresía" onAction="#nuevaMembresia"/>
+        <Button text="Editar" onAction="#editarMembresia"/>
+        <Button text="Eliminar" onAction="#eliminarMembresia"/>
+    </HBox>
+    <Label fx:id="mensaje"/>
+</VBox>
