@@ -6,37 +6,68 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="cl.duoc.corefitness.HelloController"
-      spacing="14">
+      styleClass="pantalla">
 
-    <padding>
-        <Insets top="20" right="20" bottom="20" left="20"/>
-    </padding>
-
-    <Label text="Membresías de CoreFitness"
-           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
-
-    <HBox spacing="10">
-        <TextField fx:id="campoBusqueda"
-                   promptText="Buscar por código, plan o socio"
-                   HBox.hgrow="ALWAYS"/>
-        <Button text="Actualizar lista" onAction="#cargarMembresias"/>
+    <!-- Encabezado -->
+    <HBox styleClass="encabezado" alignment="CENTER_LEFT" spacing="14">
+        <padding>
+            <Insets top="16" right="24" bottom="16" left="24"/>
+        </padding>
+        <HBox alignment="BASELINE_LEFT" spacing="6">
+            <Label text="CORE" styleClass="logo"/>
+            <Label text="FITNESS" styleClass="logo-acento"/>
+        </HBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="GESTIÓN DE MEMBRESÍAS" styleClass="subtitulo"/>
     </HBox>
 
-    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
-        <columns>
-            <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
-            <TableColumn fx:id="colPlan" text="Plan" prefWidth="155"/>
-            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="75"/>
-            <TableColumn fx:id="colSocio" text="Socio" prefWidth="180"/>
-            <TableColumn fx:id="colEstado" text="Estado" prefWidth="105"/>
-            <TableColumn fx:id="colTotal" text="Total" prefWidth="100"/>
-        </columns>
-    </TableView>
-    <HBox spacing="10">
-        <Button text="Registrar socio" onAction="#registrarSocio"/>
-        <Button text="Nueva membresía" onAction="#nuevaMembresia"/>
-        <Button text="Editar" onAction="#editarMembresia"/>
-        <Button text="Eliminar" onAction="#eliminarMembresia"/>
+    <!-- Contenido -->
+    <VBox spacing="14" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="20" right="24" bottom="16" left="24"/>
+        </padding>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="campoBusqueda"
+                       promptText="Buscar por código, plan o socio"
+                       HBox.hgrow="ALWAYS"/>
+            <Button text="Actualizar lista" onAction="#cargarMembresias"/>
+        </HBox>
+
+        <VBox styleClass="panel" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="6" right="6" bottom="6" left="6"/>
+            </padding>
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="CÓDIGO" prefWidth="100"/>
+                    <TableColumn fx:id="colPlan" text="PLAN" prefWidth="190"/>
+                    <TableColumn fx:id="colTipo" text="TIPO" prefWidth="90"/>
+                    <TableColumn fx:id="colSocio" text="SOCIO" prefWidth="210"/>
+                    <TableColumn fx:id="colEstado" text="ESTADO" prefWidth="120"/>
+                    <TableColumn fx:id="colTotal" text="TOTAL" prefWidth="130"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="+ Nueva membresía" styleClass="boton-primario" onAction="#nuevaMembresia"/>
+            <Button text="Registrar socio" onAction="#registrarSocio"/>
+            <Button text="Editar" onAction="#editarMembresia"/>
+            <Button text="Comprobante" onAction="#mostrarComprobante"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Eliminar" styleClass="boton-peligro" onAction="#eliminarMembresia"/>
+        </HBox>
+    </VBox>
+
+    <!-- Barra de mensajes -->
+    <HBox styleClass="pie" alignment="CENTER_LEFT">
+        <padding>
+            <Insets top="10" right="24" bottom="10" left="24"/>
+        </padding>
+        <Label fx:id="mensaje" styleClass="mensaje"/>
     </HBox>
-    <Label fx:id="mensaje"/>
 </VBox>

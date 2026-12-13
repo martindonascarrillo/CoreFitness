@@ -13,6 +13,12 @@ import java.util.Optional;
 
 public class FormularioMembresia {
 
+    private static Label etiqueta(String texto) {
+        Label l = new Label(texto);
+        l.getStyleClass().add("etiqueta-form");
+        return l;
+    }
+
     public static Optional<Membresia> abrir(Window ventana, List<Socio> socios,
                                             Membresia original) {
         boolean editando = original != null;
@@ -20,6 +26,9 @@ public class FormularioMembresia {
         Dialog<Membresia> dialogo = new Dialog<>();
         dialogo.initOwner(ventana);
         dialogo.setTitle(editando ? "Editar membresía" : "Nueva membresía");
+        dialogo.setHeaderText(editando ? "EDITAR MEMBRESÍA" : "NUEVA MEMBRESÍA");
+        dialogo.getDialogPane().getStylesheets().add(
+                FormularioMembresia.class.getResource("estilos.css").toExternalForm());
 
         ButtonType guardar = new ButtonType("Guardar", ButtonBar.ButtonData.OK_DONE);
         dialogo.getDialogPane().getButtonTypes().addAll(guardar, ButtonType.CANCEL);
@@ -51,6 +60,7 @@ public class FormularioMembresia {
         ComboBox<EstadoMembresia> estado = new ComboBox<>();
         estado.getItems().setAll(EstadoMembresia.values());
         estado.setValue(EstadoMembresia.INSCRITA);
+        estado.setDisable(!editando);
 
         ComboBox<FranjaAcceso> franja = new ComboBox<>();
         franja.getItems().setAll(FranjaAcceso.values());
@@ -92,21 +102,21 @@ public class FormularioMembresia {
         GridPane formulario = new GridPane();
         formulario.setPadding(new Insets(15));
         formulario.setHgap(12);
-        formulario.setVgap(8);
-        formulario.addRow(0, new Label("Código"), codigo);
-        formulario.addRow(1, new Label("Nombre del plan"), plan);
-        formulario.addRow(2, new Label("Socio"), socio);
-        formulario.addRow(3, new Label("Tipo"), tipo);
-        formulario.addRow(4, new Label("Duración en meses"), meses);
-        formulario.addRow(5, new Label("Estado"), estado);
-        formulario.addRow(6, new Label("Franja de sala"), franja);
-        formulario.addRow(7, new Label("Asesoría"), asesoria);
-        formulario.addRow(8, new Label("Clases por semana"), clases);
-        formulario.addRow(9, new Label("Actividad"), actividad);
+        formulario.setVgap(10);
+        formulario.addRow(0, etiqueta("Código"), codigo);
+        formulario.addRow(1, etiqueta("Nombre del plan"), plan);
+        formulario.addRow(2, etiqueta("Socio"), socio);
+        formulario.addRow(3, etiqueta("Tipo"), tipo);
+        formulario.addRow(4, etiqueta("Duración en meses"), meses);
+        formulario.addRow(5, etiqueta("Estado"), estado);
+        formulario.addRow(6, etiqueta("Franja de sala"), franja);
+        formulario.addRow(7, etiqueta("Asesoría"), asesoria);
+        formulario.addRow(8, etiqueta("Clases por semana"), clases);
+        formulario.addRow(9, etiqueta("Actividad"), actividad);
 
         Label error = new Label();
         error.setWrapText(true);
-        error.setStyle("-fx-text-fill: #a52222;");
+        error.getStyleClass().add("error-form");
         formulario.add(error, 0, 10, 2, 1);
         dialogo.getDialogPane().setContent(formulario);
 

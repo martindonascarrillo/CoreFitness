@@ -11,8 +11,12 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 820, 500);
+        Scene scene = new Scene(fxmlLoader.load(), 980, 640);
+        scene.getStylesheets().add(
+                HelloApplication.class.getResource("estilos.css").toExternalForm());
         stage.setTitle("CoreFitness");
+        stage.setMinWidth(860);
+        stage.setMinHeight(520);
         stage.setScene(scene);
         stage.show();
     }

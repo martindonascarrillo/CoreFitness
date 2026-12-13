@@ -10,6 +10,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
@@ -18,20 +19,30 @@ import java.text.NumberFormat;
 import java.util.Locale;
 
 import cl.duoc.corefitness.model.Socio;
+
 import java.util.List;
 import java.util.Optional;
 
 public class HelloController {
 
-    @FXML private TextField campoBusqueda;
-    @FXML private TableView<Membresia> tabla;
-    @FXML private TableColumn<Membresia, String> colCodigo;
-    @FXML private TableColumn<Membresia, String> colPlan;
-    @FXML private TableColumn<Membresia, String> colTipo;
-    @FXML private TableColumn<Membresia, String> colSocio;
-    @FXML private TableColumn<Membresia, String> colEstado;
-    @FXML private TableColumn<Membresia, String> colTotal;
-    @FXML private Label mensaje;
+    @FXML
+    private TextField campoBusqueda;
+    @FXML
+    private TableView<Membresia> tabla;
+    @FXML
+    private TableColumn<Membresia, String> colCodigo;
+    @FXML
+    private TableColumn<Membresia, String> colPlan;
+    @FXML
+    private TableColumn<Membresia, String> colTipo;
+    @FXML
+    private TableColumn<Membresia, String> colSocio;
+    @FXML
+    private TableColumn<Membresia, String> colEstado;
+    @FXML
+    private TableColumn<Membresia, String> colTotal;
+    @FXML
+    private Label mensaje;
 
     private final GimnasioRepository repositorio =
             new GimnasioRepository(new SocioDAOImpl(), new MembresiaDAOImpl());
@@ -61,6 +72,19 @@ public class HelloController {
         colTotal.setCellValueFactory(c ->
                 new ReadOnlyStringWrapper(pesos.format(c.getValue().calcularTotal())));
         colTotal.setSortable(false);
+        colEstado.setCellFactory(col -> new TableCell<>() {
+            @Override
+            protected void updateItem(String estado, boolean vacio) {
+                super.updateItem(estado, vacio);
+                getStyleClass().removeAll("estado-activa", "estado-inscrita", "estado-finalizada");
+                if (vacio || estado == null) {
+                    setText(null);
+                    return;
+                }
+                setText(estado);
+                getStyleClass().add("estado-" + estado.toLowerCase(Locale.ROOT));
+            }
+        });
 
         SortedList<Membresia> ordenadas = new SortedList<>(filtradas);
         ordenadas.comparatorProperty().bind(tabla.comparatorProperty());
@@ -79,6 +103,11 @@ public class HelloController {
         cargarMembresias();
     }
 
+    private void aplicarTema(Dialog<?> dialogo) {
+        dialogo.getDialogPane().getStylesheets().add(
+                HelloApplication.class.getResource("estilos.css").toExternalForm());
+    }
+
     private boolean contiene(String valor, String texto) {
         return valor.toLowerCase(Locale.ROOT).contains(texto);
     }
@@ -93,6 +122,7 @@ public class HelloController {
                     + e.getMessage());
         }
     }
+
     @FXML
     private void registrarSocio() {
         TextInputDialog pedirCodigo = new TextInputDialog();
@@ -101,6 +131,7 @@ public class HelloController {
         pedirCodigo.setHeaderText("Código del nuevo socio");
         pedirCodigo.setContentText("Ejemplo: SO-01");
 
+        aplicarTema(pedirCodigo);
         Optional<String> codigo = pedirCodigo.showAndWait();
         if (codigo.isEmpty()) return;
 
@@ -110,6 +141,7 @@ public class HelloController {
         pedirNombre.setHeaderText("Nombre del nuevo socio");
         pedirNombre.setContentText("Nombre:");
 
+        aplicarTema(pedirNombre);
         Optional<String> nombre = pedirNombre.showAndWait();
         if (nombre.isEmpty()) return;
 
@@ -186,6 +218,7 @@ public class HelloController {
         confirmar.setContentText(seleccionada.getNombrePlan()
                 + " · " + seleccionada.getSocio().getNombre());
 
+        aplicarTema(confirmar);
         if (confirmar.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) return;
 
         try {
@@ -197,5 +230,21 @@ public class HelloController {
         } catch (SQLException ex) {
             mensaje.setText("No se pudo eliminar la membresía. " + ex.getMessage());
         }
+    }
+
+    public void mostrarComprobante(ActionEvent actionEvent) {
+        Membresia seleccionada = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mensaje.setText("Selecciona una membresía para ver su comprobante.");
+            return;
+        }
+        Alert comprobante = new Alert(Alert.AlertType.INFORMATION);
+        comprobante.setTitle("Comprobante CoreFitness");
+        comprobante.setHeaderText("Detalle de la membresía");
+        comprobante.setContentText(seleccionada.generarComprobante());
+
+        aplicarTema(comprobante);
+        comprobante.showAndWait();
+
     }
 }
